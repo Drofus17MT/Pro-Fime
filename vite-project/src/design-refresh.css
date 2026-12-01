@@ -113,6 +113,12 @@ html.dark-mode header.scrolled {
   box-shadow: var(--shadow-sm);
 }
 
+/* El filtro del header limitaría el overlay fijo a la altura del encabezado. */
+header.menu-open,
+html.dark-mode header.menu-open {
+  backdrop-filter: none;
+}
+
 header nav {
   width: min(100% - 2rem, 1360px);
   min-height: 78px;
@@ -1143,19 +1149,30 @@ footer .footer-section a:hover {
 }
 
 @media (max-width: 900px) {
-  .bulletin-reader,
-  .bulletin-preview-button {
+  .bulletin-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .bulletin-reader {
+    position: static;
     display: none;
+    scroll-margin-top: 1rem;
+  }
+
+  .bulletin-reader.has-preview {
+    display: block;
+    order: -1;
+    margin-bottom: 2rem;
+  }
+
+  .bulletin-preview {
+    height: 70svh;
+    min-height: 380px;
+    max-height: 760px;
   }
 
   .bulletin-item {
     grid-template-columns: minmax(0, 1fr) auto;
-  }
-
-  .bulletin-item.is-selected {
-    padding-left: 1rem;
-    background: transparent;
-    border-left-color: transparent;
   }
 
   .bulletin-mobile-open {

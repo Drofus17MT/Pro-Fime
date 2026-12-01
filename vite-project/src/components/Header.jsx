@@ -97,7 +97,7 @@ export default function Header() {
   }, []);
 
   return (
-    <header id="header">
+    <header id="header" className={menuOpen ? "menu-open" : undefined}>
       <nav aria-label="Navegación principal">
         <Link to="/" className="logo-link" aria-label="Ir al inicio de Fundación PROFIME" onClick={closeNavigation}>
           <img

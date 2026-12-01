@@ -1,11 +1,21 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import PageHero from "../components/PageHero";
 import data from "../data/boletines.json";
 
 export default function BoletinesPage() {
   const [selectedFile, setSelectedFile] = useState(data.boletines[0].file);
   const [previewFile, setPreviewFile] = useState(null);
+  const readerRef = useRef(null);
   const selected = data.boletines.find((b) => b.file === selectedFile);
+
+  useEffect(() => {
+    if (!previewFile || !window.matchMedia("(max-width: 900px)").matches) return;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    readerRef.current?.scrollIntoView({
+      behavior: reducedMotion ? "auto" : "smooth",
+      block: "start",
+    });
+  }, [previewFile]);
   const selectedUrl = `/Boletinespdf/${selected.file}`;
 
   const showPreview = (bulletin) => {
@@ -74,7 +84,12 @@ export default function BoletinesPage() {
             })}
           </ol>
 
-          <aside id="bulletin-reader" className="bulletin-reader" aria-label="Lector de boletines">
+          <aside
+            id="bulletin-reader"
+            ref={readerRef}
+            className={`bulletin-reader${previewFile ? " has-preview" : ""}`}
+            aria-label="Lector de boletines"
+          >
             <div className="bulletin-reader-heading">
               <p className="section-eyebrow">Lectura en pantalla</p>
               <h2 aria-live="polite">{selected.month}</h2>
