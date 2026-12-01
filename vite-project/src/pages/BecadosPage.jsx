@@ -3,26 +3,22 @@ import ImageGrid from "../components/ImageGrid";
 import data from "../data/becados.json";
 
 export default function BecadosPage() {
-  const rows = [];
-  for (let i = 0; i < data.images.length; i += data.gridColumns) {
-    rows.push(data.images.slice(i, i + data.gridColumns));
-  }
-
   return (
     <>
       <PageHero
-        title="Galería | Becados"
-        subtitle="¡Conoce a los estudiantes que hemos apoyado con becas al extranjero!"
+        title="Galería de becados"
+        subtitle="Conoce a estudiantes que han ampliado su formación académica con el apoyo de PROFIME."
       />
-      <hr className="separator" />
-
-      {rows.map((row, ri) => (
-        <section key={ri} style={{ padding: "15px 1rem" }}>
-          <ImageGrid images={row} columns={data.gridColumns} />
-        </section>
-      ))}
-
-      <hr className="separator" />
+      <section className="gallery-section" aria-labelledby="becados-gallery-title">
+        <div className="gallery-heading">
+          <div>
+            <p className="section-eyebrow">Movilidad estudiantil</p>
+            <h2 id="becados-gallery-title">Historias que cruzan fronteras</h2>
+          </div>
+          <p>{data.images.length} fotografías</p>
+        </div>
+        <ImageGrid images={data.images} columns={data.gridColumns} initialCount={8} />
+      </section>
     </>
   );
 }

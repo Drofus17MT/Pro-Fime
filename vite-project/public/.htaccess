@@ -1,0 +1,64 @@
+# Apache 2.4 (EasyApache 4 en cPanel). Probar en staging antes de producción:
+# un error de sintaxis aquí devuelve HTTP 500.
+# Documentación: https://docs.cpanel.net/ea4/apache/about-apache/
+
+DirectoryIndex index.html
+Options -Indexes
+
+# --- Defensa en profundidad: lo correcto es no publicar estos archivos ---
+<FilesMatch "(?i)^(?:\.env(?:\..*)?|composer\.(?:json|lock)|package(?:-lock)?\.json|pnpm-lock\.yaml|yarn\.lock|vite\.config\..*|.*\.(?:bak|ini|log|sql))$">
+  Require all denied
+</FilesMatch>
+
+# Si el checkout de Git de cPanel vive dentro de public_html/vite-project,
+# no debe servirse nunca (código fuente, node_modules, manifests).
+RedirectMatch 404 ^/vite-project/
+
+# --- Compatibilidad con URLs del sitio anterior (antes del fallback SPA) ---
+RewriteEngine On
+
+RewriteRule ^index\.html$ / [R=301,L]
+RewriteRule ^pages/alumnos-beneficiados\.html$ /alumnos-beneficiados [R=301,L]
+RewriteRule ^pages/becados\.html$ /becados [R=301,L]
+RewriteRule ^pages/boletines\.html$ /boletines [R=301,L]
+RewriteRule ^pages/consejo-directivo\.html$ /consejo-directivo [R=301,L]
+RewriteRule ^pages/contacto\.html$ /contacto [R=301,L]
+RewriteRule ^pages/donar\.html$ /donar [R=301,L]
+RewriteRule ^pages/eventos\.html$ /eventos [R=301,L]
+RewriteRule ^pages/generaciones\.html$ /generaciones [R=301,L]
+RewriteRule ^pages/historial-de-donaciones\.html$ /historial-de-donaciones [R=301,L]
+RewriteRule ^pages/historial-de-presidentes\.html$ /historial-de-presidentes [R=301,L]
+RewriteRule ^pages/logros-de-fundacion\.html$ /logros [R=301,L]
+RewriteRule ^pages/4-diplomado\.html$ /diplomado/4 [R=301,L]
+RewriteRule ^pages/17-diplomado\.html$ /diplomado/17 [R=301,L]
+RewriteRule ^pages/18-diplomado-en-uso-eficiente-de-energia\.html$ /diplomado/18 [R=301,L]
+
+# Niega archivos y carpetas ocultos, pero conserva ACME/AutoSSL (.well-known).
+RewriteRule (^|/)\.(?!well-known(?:/|$)) - [F,L]
+
+# Sirve normalmente archivos y directorios existentes.
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Fallback SPA: solo navegaciones GET/HEAD desconocidas reciben index.html.
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteRule ^ index.html [L]
+
+<IfModule mod_headers.c>
+  # Activar HSTS solo con HTTPS válido y estable en el dominio.
+  # No añadir includeSubDomains/preload sin verificar todos los subdominios.
+  Header always set Strict-Transport-Security "max-age=31536000" env=HTTPS
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  Header always set Content-Security-Policy "frame-ancestors 'self'; base-uri 'self'; object-src 'none'"
+
+  # HTML: revalidar siempre; assets con hash de Vite: inmutables.
+  <FilesMatch "\.(?:html|pdf)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  <FilesMatch "^(?:index-[A-Za-z0-9_-]+)\.(?:js|css)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+</IfModule>

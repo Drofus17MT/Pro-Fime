@@ -1,6 +1,21 @@
 {
   "eventos": [
     {
+      "id": "agosto-2026",
+      "title": "Reunión de la Fundación PROFIME A.C. | 12 Agosto 2026",
+      "description": "El día 12 de agosto de 2026, se llevó a cabo una reunión de la Fundación PROFIME A.C., en la que se discutieron temas importantes relacionados con el desarrollo académico y profesional de los estudiantes de la Facultad de Ingeniería Mecánica y Eléctrica. Tuvimos el gusto de ser acompañados por la mesa directiva y consejeros de la fundación, así como por el M.C. Arturo del Ángel Ramírez, director de nuestra facultad, y el Dr. Arnulfo Treviño Cubero, a quien se le entregó un reconocimiento por su valiosa contribución a la fundación y a la facultad, durante su periodo como director de la FIME recién concluido. Agradecemos a todos los asistentes por su participación y compromiso con la fundación PROFIME, que nos permite seguir impulsando el desarrollo académico y profesional de los estudiantes de la Facultad de Ingeniería Mecánica y Eléctrica.",
+      "images": [
+        { "src": "/images/Eventos/Evento12Agosto.jpg", "alt": "Reunión 12 Agosto" },
+        { "src": "/images/Eventos/Evento12Agosto2.jpg", "alt": "Reunión 12 Agosto" },
+        { "src": "/images/Eventos/Evento12Agosto3.jpg", "alt": "Reunión 12 Agosto" },
+        { "src": "/images/Eventos/Evento12Agosto4.jpg", "alt": "Reunión 12 Agosto" },
+        { "src": "/images/Eventos/Evento12Agosto5.jpg", "alt": "Reunión 12 Agosto" },
+        { "src": "/images/Eventos/Evento12Agosto6.jpg", "alt": "Reunión 12 Agosto" },
+        { "src": "/images/Eventos/Evento12Agosto7.jpg", "alt": "Reunión 12 Agosto" }
+      ],
+      "imageLayout": "scroll"
+    },
+    {
       "id": "julio-2026",
       "title": "Bienvenida y Despedida de Alumnos Becados con Movilidad Académica - Julio 2026",
       "description": "A inicios del mes de julio, miembros y consejeros de la fundación PROFIME nos reunimos junto con los alumnos a los que se les otorgó la beca de movilidad académica, tanto con aquellos que vuelven de su estancia en el extranjero, como con los que se preparan para partir a sus destinos de intercambio. Fue un momento de alegría y emoción, donde compartimos experiencias y anécdotas de sus vivencias académicas y culturales. La Fundación PROFIME reafirma su compromiso de apoyar a los estudiantes en su desarrollo académico y personal, y se les desea el mayor de los éxitos en sus futuros proyectos y estudios. ¡Felicitaciones a todos los alumnos becados y que sigan alcanzando grandes logros en su camino académico!",
@@ -22,7 +37,7 @@
     {
       "id": "junio-2026",
       "title": "Clase del Recuerdo 57 Aniversario - Generación 1964 - 69 IMA - 19 Junio 2026",
-      "description": "La fundación PROFIME tuvo el honor de participar en la Clase del Recuerdo con motivo del 57 Aniversario de la Generación 1964-69 IMA, celebrada el 19 de junio de 2026. Fue un evento lleno de nostalgia y camaradería, donde los exalumnos compartieron recuerdos y experiencias de su tiempo en la Facultad de Ingeniería Mecánica y Eléctrica. El presidente de la fundación, el Ing. Rogelio Ortiz Zúñiga, y el Ing. César Villafuerte González, secretario de la fundación, estuvieron presentes para saludar a los exalumnos y compartir con ellos este momento especial.",
+      "description": "La fundación PROFIME tuvo el honor de participar en la Clase del Recuerdo con motivo del 57 Aniversario de la Generación 1964-69 IMA, celebrada el 19 de junio de 2026. Fue un evento lleno de nostalgia y camaradería, donde los exalumnos compartieron recuerdos y experiencias de su tiempo en la Facultad de Ingeniería Mecánica y Eléctrica. El presidente de la fundación, el Ing. Rogelio Ortiz Zúñiga, y el Ing. César Villafuerte González, secretario de la fundación, estuvieron presentes para saludar a los exalumnos y compartir con ellos este momento especial. De igual manera, agradecemos a la generación 1964-69 IMA por su apoyo y contribución a la fundación PROFIME, que nos permite seguir impulsando el desarrollo académico y profesional de los estudiantes de la Facultad de Ingeniería Mecánica y Eléctrica.",
       "images": [
         { "src": "/images/Fotos generaciones donadoras/19Junio2026.JPG", "alt": "19 Junio 2026" },
         { "src": "/images/Fotos generaciones donadoras/EntregaCheque19Junio2026.jpg", "alt": "Entrega Cheque" },

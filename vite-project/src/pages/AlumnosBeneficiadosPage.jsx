@@ -1,8 +1,14 @@
+import { useEffect, useRef } from "react";
 import PageHero from "../components/PageHero";
+import { initGraficasAlumnados } from "../extra/graficasAlumnados";
 
 export default function AlumnosBeneficiadosPage() {
+  const rootRef = useRef(null);
+
+  useEffect(() => initGraficasAlumnados(rootRef.current), []);
+
   return (
-    <>
+    <div ref={rootRef}>
       <PageHero
         title="Alumnos Beneficiados"
         subtitle="Estudiantes apoyados con becas de movilidad académica"
@@ -70,6 +76,6 @@ export default function AlumnosBeneficiadosPage() {
       </section>
 
       <div id="tooltip" className="tooltip" role="tooltip" aria-hidden="true" />
-    </>
+    </div>
   );
 }

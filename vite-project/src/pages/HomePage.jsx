@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import HeroSlider from "../components/HeroSlider";
 
 const SLIDES = [
   {
@@ -38,54 +39,38 @@ const ALLIES = ["Katcon", "Meritor", "Metalsa", "Nemak", "Ternium", "Viakable", 
 export default function HomePage() {
   return (
     <>
-      <section style={{ padding: "100px 1rem" }}>
-        <div className="contenedor-imagengrande">
-          <img
-            src="/images/slide/bannerdiplomado.png"
-            alt="XIX Diplomado de Eficiencia Energética"
-            style={{ width: "90%", height: 600, backgroundColor: "white", borderRadius: "1.5rem" }}
-            loading="lazy"
-            decoding="async"
-          />
+      <section className="diploma-promo" aria-labelledby="diploma-promo-title">
+        <div className="diploma-promo-shell">
+          <div className="diploma-promo-media">
+            <img
+              src="/images/slide/bannerdiplomado.png"
+              alt="Cartel del XIX Diplomado en Eficiencia Energética"
+              loading="eager"
+              fetchPriority="high"
+              decoding="async"
+            />
+          </div>
+          <div className="diploma-promo-copy">
+            <p className="section-eyebrow">Formación continua</p>
+            <h1 id="diploma-promo-title">XIX Diplomado en Eficiencia Energética</h1>
+            <p>Consulta el programa, fechas y detalles de participación en el documento oficial.</p>
+            <a
+              href="/Boletinespdf/XIX_DIPLOMADO_EN_EFICIENCIA_ENERGETICA.pdf"
+              download
+              className="cta-button"
+            >
+              Descargar información
+            </a>
+          </div>
         </div>
       </section>
 
-      <section>
-        <div style={{ paddingTop: 0, textAlign: "center" }}>
-          <a
-            href="/Boletinespdf/XIX_DIPLOMADO_EN_EFICIENCIA_ENERGETICA.pdf"
-            download
-            className="cta-button"
-            style={{ fontSize: "2rem" }}
-          >
-            ¡Descarga la información haciendo clic aquí!
-          </a>
-        </div>
-      </section>
-
-      <section className="hero" id="inicio">
-        <div className="hero-slider">
-          {SLIDES.map((slide, i) => (
-            <div key={i} className={`hero-slide${i === 0 ? " active" : ""}`}>
-              <div className="hero-image" style={{ backgroundImage: `url('${slide.bg}')` }}>
-                <div className="hero-overlay" />
-              </div>
-              <div className="hero-content">
-                <h1 className="hero-title">{slide.title}</h1>
-                <p className="hero-subtitle">{slide.subtitle}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-        <div className="slider-dots">
-          {SLIDES.map((_, i) => (
-            <span key={i} className={`dot${i === 0 ? " active" : ""}`} data-slide={i} />
-          ))}
-        </div>
+      <div className="hero-block">
+        <HeroSlider slides={SLIDES} />
         <div className="hero-cta-container">
-          <Link to="/contacto" className="cta-button">¡Contáctanos!</Link>
+          <Link to="/contacto" className="cta-button">Contactar a PROFIME</Link>
         </div>
-      </section>
+      </div>
       <hr className="separator" />
 
       <section className="part">
@@ -197,7 +182,7 @@ export default function HomePage() {
           <div className="countries-grid">
             {COUNTRIES.map((c) => (
               <div key={c.name} className="country-card">
-                <img src={c.flag} className="country-flag" alt={c.emoji} loading="lazy" decoding="async" />
+                <img src={c.flag} className="country-flag" alt={`Bandera de ${c.name}`} loading="lazy" decoding="async" />
                 <h4 className="country-name">{c.name}</h4>
               </div>
             ))}
@@ -214,7 +199,7 @@ export default function HomePage() {
           </p>
           <div className="allies-logos">
             {[0, 1].map((slideIdx) => (
-              <div key={slideIdx} className="allies-logos-slide">
+              <div key={slideIdx} className="allies-logos-slide" aria-hidden={slideIdx === 1}>
                 {ALLIES.map((name) => (
                   <img
                     key={`${slideIdx}-${name}`}

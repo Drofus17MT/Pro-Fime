@@ -4,19 +4,19 @@
       "title": "4° Diplomado | Fundación PROFIME",
       "subtitle": "Revive el curso impartido por nuestros expertos colaboradores",
       "folder": "4D",
-      "count": 20
+      "files": ["4D_1.webp", "4D_2.webp", "4D_3.webp", "4D_4.webp", "4D_5.webp", "4D_6.webp", "4D_7.webp", "4D_8.webp", "4D_9.webp", "4D_10.webp", "4D_11.webp", "4D_12.webp", "4D_13.webp", "4D_14.webp", "4D_15.webp", "4D_16.webp", "4D_17.webp", "4D_18.webp", "4D_19.webp", "4D_20.webp"]
     },
     "17": {
       "title": "17° Diplomado | Fundación PROFIME",
       "subtitle": "Revive el curso impartido por nuestros expertos colaboradores",
       "folder": "17D",
-      "count": 14
+      "files": ["17D_1.webp", "17D_2.webp", "17D_3.webp", "17D_5.webp", "17D_6.webp", "17D_7.webp", "17D_8.webp", "17D_9.webp", "17D_10.webp", "17D_11.webp", "17D_12.webp", "17D_14.webp"]
     },
     "18": {
       "title": "18° Diplomado | Uso Eficiente de la Energía",
       "subtitle": "Revive el curso impartido por nuestros expertos colaboradores",
       "folder": "18D",
-      "count": 20
+      "files": ["18D1.webp", "18D_2.webp", "18D_3.webp", "18D_4.webp", "18D_5.webp", "18D_6.webp", "18D_7.webp", "18D_8.webp", "18D_9.webp", "18D_10.webp", "18D_11.webp", "18D_12.webp", "18D_13.webp", "18D_14.webp", "18D_15.webp", "18D_16.webp", "18D_17.webp", "18D_18.webp", "18D_19.webp", "18D_20.webp"]
     }
   },
   "imagesPerRow": 4,

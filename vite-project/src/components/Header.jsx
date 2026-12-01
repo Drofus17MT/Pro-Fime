@@ -1,86 +1,77 @@
-import { useState, useEffect, useCallback } from "react";
-import { Link } from "react-router-dom";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { Link, NavLink } from "react-router-dom";
 
 const NAV_ITEMS = [
   {
-    label: "ACERCA DE",
-    href: "#nosotros",
+    label: "Acerca de",
     children: [
       { label: "Consejo Directivo", to: "/consejo-directivo" },
       { label: "Historial de Presidentes", to: "/historial-de-presidentes" },
     ],
   },
   {
-    label: "LOGROS",
-    href: "#logros",
+    label: "Logros",
     children: [
       { label: "Logros de la Fundación", to: "/logros" },
       { label: "Alumnos Beneficiados", to: "/alumnos-beneficiados" },
     ],
   },
   {
-    label: "DIPLOMADOS",
-    href: "#diplomados",
+    label: "Diplomados",
     children: [
       { label: "4° Diplomado PROFIME", to: "/diplomado/4" },
       { label: "17° Diplomado PROFIME", to: "/diplomado/17" },
       { label: "18° Diplomado PROFIME", to: "/diplomado/18" },
     ],
   },
+  { label: "Eventos", to: "/eventos" },
+  { label: "Boletines", to: "/boletines" },
   {
-    label: "EVENTOS",
-    to: "/eventos",
-  },
-  /*
-  {
-    label: "EVENTOS",
-    href: "#eventos",
-    children: [
-      { label: "Eventos", to: "/eventos" },
-      { label: "Juntas", to: "/juntas" },
-    ],
-  },
-  */
-  { label: "BOLETINES", to: "/boletines" },
-  {
-    label: "GALERÍA",
-    href: "#galeria",
+    label: "Galería",
     children: [
       { label: "Generaciones", to: "/generaciones" },
       { label: "Becados", to: "/becados" },
     ],
   },
   {
-    label: "DONATIVO",
-    href: "#donativos",
+    label: "Donativo",
     children: [
       { label: "Realizar Donativo", to: "/donar" },
-      { label: "HISTORIAL DE DONACIONES", to: "/historial-de-donaciones" },
+      { label: "Historial de Donaciones", to: "/historial-de-donaciones" },
     ],
   },
-  { label: "CONTACTO", to: "/contacto" },
+  { label: "Contacto", to: "/contacto" },
 ];
+
+const menuId = (label) => `menu-${label.toLowerCase().replaceAll(" ", "-")}`;
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState(null);
   const [isDark, setIsDark] = useState(() => document.documentElement.classList.contains("dark-mode"));
   const [logoOpacity, setLogoOpacity] = useState(1);
+  const logoTimer = useRef(null);
 
-  const toggleMenu = useCallback(() => setMenuOpen((v) => !v), []);
+  const closeNavigation = useCallback(() => {
+    setMenuOpen(false);
+    setOpenDropdown(null);
+  }, []);
 
-  // Listen for dark mode changes from the toggle button with logo fade
   useEffect(() => {
     const observer = new MutationObserver(() => {
       const dark = document.documentElement.classList.contains("dark-mode");
+      clearTimeout(logoTimer.current);
       setLogoOpacity(0);
-      setTimeout(() => {
+      logoTimer.current = setTimeout(() => {
         setIsDark(dark);
         setLogoOpacity(1);
-      }, 200);
+      }, 180);
     });
-    observer.observe(document.body, { attributes: true, attributeFilter: ["class"] });
-    return () => observer.disconnect();
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+    return () => {
+      observer.disconnect();
+      clearTimeout(logoTimer.current);
+    };
   }, []);
 
   useEffect(() => {
@@ -89,84 +80,86 @@ export default function Header() {
   }, [menuOpen]);
 
   useEffect(() => {
-    const header = document.getElementById("header");
-    if (!header) return;
-
-    const onScroll = () => {
-      header.classList.toggle("scrolled", window.pageYOffset > 30);
+    const onKeyDown = (event) => {
+      if (event.key === "Escape") closeNavigation();
     };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [closeNavigation]);
 
+  useEffect(() => {
+    const header = document.getElementById("header");
+    if (!header) return undefined;
+    const onScroll = () => header.classList.toggle("scrolled", window.scrollY > 24);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const handleDropdown = (label) => {
-    setOpenDropdown((prev) => (prev === label ? null : label));
-  };
-
   return (
     <header id="header">
-      <nav>
-        <div className="logo-container">
-          <Link
-            to="/"
-            className="logo-link"
-            aria-label="Ir a la página de inicio de Fundación PROFIME"
-          >
-            <img
-              src={isDark ? "/images/logos/logo_profime_oscuro.png" : "/images/logos/logo_profime_claro.png"}
-              alt="Logo PROFIME"
-              className="logo-img"
-              style={{ opacity: logoOpacity, transition: "opacity 0.4s ease" }}
-              width="797"
-              height="378"
-            />
-          </Link>
-        </div>
+      <nav aria-label="Navegación principal">
+        <Link to="/" className="logo-link" aria-label="Ir al inicio de Fundación PROFIME" onClick={closeNavigation}>
+          <img
+            src={isDark ? "/images/logos/logo_profime_oscuro.png" : "/images/logos/logo_profime_claro.png"}
+            alt="Fundación PROFIME"
+            className="logo-img"
+            style={{ opacity: logoOpacity }}
+            width="797"
+            height="378"
+          />
+        </Link>
+
         <button
           className={`hamburger${menuOpen ? " active" : ""}`}
-          onClick={toggleMenu}
-          aria-label="Abrir menú"
+          type="button"
+          onClick={() => setMenuOpen((value) => !value)}
+          aria-label={menuOpen ? "Cerrar menú" : "Abrir menú"}
           aria-expanded={menuOpen}
+          aria-controls="main-navigation"
         >
           <span /><span /><span />
         </button>
-        {menuOpen && <div className="nav-overlay visible" onClick={toggleMenu} />}
-        <div className={`nav-right${menuOpen ? " open" : ""}`}>
+
+        {menuOpen && <div className="nav-overlay visible" onClick={closeNavigation} aria-hidden="true" />}
+
+        <div id="main-navigation" className={`nav-right${menuOpen ? " open" : ""}`}>
           <ul className="nav-links">
-            {NAV_ITEMS.map((item) => (
-              <li
-                key={item.label}
-                className={item.children ? "dropdown" : undefined}
-              >
-                {item.children ? (
-                  <>
-                    <a
-                      href={item.href}
-                      onClick={(e) => {
-                        e.preventDefault();
-                        handleDropdown(item.label);
-                      }}
-                    >
+            {NAV_ITEMS.map((item) => {
+              const isOpen = openDropdown === item.label;
+              return (
+                <li key={item.label} className={item.children ? `dropdown${isOpen ? " open" : ""}` : undefined}>
+                  {item.children ? (
+                    <>
+                      <button
+                        className="nav-dropdown-trigger"
+                        type="button"
+                        onClick={() => setOpenDropdown(isOpen ? null : item.label)}
+                        aria-expanded={isOpen}
+                        aria-controls={menuId(item.label)}
+                        aria-haspopup="true"
+                      >
+                        {item.label}
+                        <span className="arrow" aria-hidden="true">▾</span>
+                      </button>
+                      <ul id={menuId(item.label)} className="dropdown-menu">
+                        {item.children.map((child) => (
+                          <li key={child.to}>
+                            <NavLink to={child.to} onClick={closeNavigation}>
+                              {child.label}
+                            </NavLink>
+                          </li>
+                        ))}
+                      </ul>
+                    </>
+                  ) : (
+                    <NavLink to={item.to} onClick={closeNavigation}>
                       {item.label}
-                      <span className="arrow">▾</span>
-                    </a>
-                    <ul className="dropdown-menu">
-                      {item.children.map((child) => (
-                        <li key={child.to}>
-                          <Link to={child.to} onClick={() => setMenuOpen(false)}>
-                            {child.label}
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  </>
-                ) : (
-                  <Link to={item.to}>{item.label}</Link>
-                )}
-              </li>
-            ))}
+                    </NavLink>
+                  )}
+                </li>
+              );
+            })}
           </ul>
         </div>
       </nav>

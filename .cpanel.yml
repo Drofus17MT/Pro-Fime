@@ -1,7 +1,14 @@
 ---
 deployment:
   tasks:
-    - /bin/mkdir -p /home/vaqttcihl79p/public_html/assets
-    - cd /home/vaqttcihl79p/public_html/vite-project && /usr/bin/npm install
+    # npm ci usa el lockfile (reproducible). Requiere Node >= 20.19 en cPanel.
+    - cd /home/vaqttcihl79p/public_html/vite-project && /usr/bin/npm ci
+    - cd /home/vaqttcihl79p/public_html/vite-project && /usr/bin/npm run lint
+    - cd /home/vaqttcihl79p/public_html/vite-project && /usr/bin/npm run check
     - cd /home/vaqttcihl79p/public_html/vite-project && /usr/bin/npm run build
+    # Solo se limpian los bundles con hash de builds anteriores; nunca se borra
+    # public_html entero (protege el checkout, .well-known y otras carpetas).
+    - /bin/rm -rf /home/vaqttcihl79p/public_html/assets
     - /bin/cp -Rf /home/vaqttcihl79p/public_html/vite-project/dist/* /home/vaqttcihl79p/public_html/
+    # cp con glob no incluye dotfiles: .htaccess se copia explícitamente.
+    - /bin/cp -f /home/vaqttcihl79p/public_html/vite-project/dist/.htaccess /home/vaqttcihl79p/public_html/.htaccess

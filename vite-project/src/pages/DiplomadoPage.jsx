@@ -8,31 +8,33 @@ export default function DiplomadoPage() {
   const data = diplomadosData.diplomados[id];
 
   if (!data) {
-    return <div style={{ padding: "2rem", textAlign: "center" }}>Diplomado no encontrado</div>;
+    return <p className="empty-state">Diplomado no encontrado.</p>;
   }
 
-  const images = Array.from({ length: data.count }, (_, i) => ({
-    src: `${diplomadosData.imageBasePath}/${data.folder}/${data.folder}_${i + 1}.JPG`,
-    alt: `${data.title} ${i + 1}`,
+  const images = data.files.map((file, index) => ({
+    src: `${diplomadosData.imageBasePath}/${data.folder}/${file}`,
+    alt: `${data.title}, fotografía ${index + 1}`,
   }));
-
-  const rows = [];
-  for (let i = 0; i < images.length; i += diplomadosData.imagesPerRow) {
-    rows.push(images.slice(i, i + diplomadosData.imagesPerRow));
-  }
 
   return (
     <>
       <PageHero title={data.title} subtitle={data.subtitle} />
-      <hr className="separator" />
-
-      {rows.map((row, ri) => (
-        <section key={ri} style={{ padding: "15px 1rem" }}>
-          <ImageGrid images={row} columns={diplomadosData.imagesPerRow} />
-        </section>
-      ))}
-
-      <hr className="separator" />
+      <section className="gallery-section" aria-labelledby="gallery-title">
+        <div className="gallery-heading">
+          <div>
+            <p className="section-eyebrow">Memoria fotográfica</p>
+            <h2 id="gallery-title">Momentos del diplomado</h2>
+          </div>
+          <p>{images.length} fotografías · optimizadas para carga rápida</p>
+        </div>
+        <ImageGrid
+          key={id}
+          images={images}
+          columns={diplomadosData.imagesPerRow}
+          initialCount={8}
+          batchSize={8}
+        />
+      </section>
     </>
   );
 }
