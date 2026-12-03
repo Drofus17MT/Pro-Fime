@@ -1,12 +1,3 @@
-const h2Style = {
-  textAlign: "center",
-  fontFamily: "'Playfair Display', serif",
-  fontSize: "2rem",
-  color: "var(--verde-fime)",
-  marginBottom: "1rem",
-  fontWeight: 700,
-};
-
 /**
  * GeneracionCard - Sección con título + galería de imágenes de una generación donadora.
  *
@@ -15,11 +6,9 @@ const h2Style = {
  */
 export default function GeneracionCard({ title, images }) {
   return (
-    <section style={{ padding: "30px 1rem" }}>
-      <div>
-        <h2 style={h2Style}>{title}</h2>
-      </div>
-      <div className="contenedor-imagenes">
+    <section className="donation-generation">
+      <h2 className="donation-generation-title">{title}</h2>
+      <div className="donation-generation-gallery">
         {images.map((img, i) => (
           <img key={i} src={img.src} alt={img.alt} loading="lazy" decoding="async" />
         ))}

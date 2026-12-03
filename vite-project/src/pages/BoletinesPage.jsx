@@ -113,15 +113,11 @@ export default function BoletinesPage() {
               />
             ) : (
               <div className="bulletin-reader-placeholder">
-                <p>Carga sólo el boletín que quieres leer. Usa los controles del visor para cambiar de página y ampliar el texto.</p>
                 <button type="button" onClick={() => showPreview(selected)}>
-                  Mostrar vista previa
+                  Cargar boletín
                 </button>
               </div>
             )}
-            <p className="bulletin-reader-help">
-              Si el documento no aparece, ábrelo en otra pestaña. En celulares, usa «Abrir PDF» para una lectura más cómoda.
-            </p>
           </aside>
         </div>
       </section>

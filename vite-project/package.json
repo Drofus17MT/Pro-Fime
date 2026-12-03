@@ -11,6 +11,7 @@
     "build": "vite build",
     "lint": "eslint .",
     "check": "node scripts/check-assets.mjs",
+    "test": "node scripts/check-ui.mjs",
     "preview": "vite preview"
   },
   "dependencies": {

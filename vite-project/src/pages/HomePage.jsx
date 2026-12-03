@@ -36,6 +36,50 @@ const COUNTRIES = [
 
 const ALLIES = ["Katcon", "Meritor", "Metalsa", "Nemak", "Ternium", "Viakable", "Vitro"];
 
+const VALUES = [
+  {
+    title: "Educación",
+    desc: "Promovemos la excelencia académica y el desarrollo integral de nuestros estudiantes mediante programas de apoyo.",
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+        <path d="M3 5.5c3.6-.6 6.5-.1 9 1.5 2.5-1.6 5.4-2.1 9-1.5v13c-3.6-.6-6.5-.1-9 1.5-2.5-1.6-5.4-2.1-9-1.5z" />
+        <path d="M12 7v13" />
+      </svg>
+    ),
+  },
+  {
+    title: "Comunidad",
+    desc: "Fortalecemos los lazos entre egresados, estudiantes y la institución para crear una red de apoyo permanente.",
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+        <circle cx="9" cy="8" r="3.5" />
+        <path d="M2.5 20v-1.5A5.5 5.5 0 0 1 8 13h2a5.5 5.5 0 0 1 5.5 5.5V20" />
+        <path d="M16 4.8a3.5 3.5 0 0 1 0 6.4M18 13.4a5.5 5.5 0 0 1 3.5 5.1V20" />
+      </svg>
+    ),
+  },
+  {
+    title: "Innovación",
+    desc: "Impulsamos la investigación y el desarrollo tecnológico de vanguardia en beneficio de la comunidad estudiantil.",
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+        <path d="M9 18h6M10 22h4" />
+        <path d="M8.2 14.8a7 7 0 1 1 7.6 0c-.8.6-1.3 1.4-1.5 2.2H9.7c-.2-.8-.7-1.6-1.5-2.2Z" />
+      </svg>
+    ),
+  },
+  {
+    title: "Resultados",
+    desc: "Medimos nuestro éxito por el impacto positivo y tangible en la vida profesional y académica de los estudiantes.",
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+        <path d="M4 20v-7M10 20V9M16 20v-4M22 20H2" />
+        <path d="m14 8 3 3 5-7" />
+      </svg>
+    ),
+  },
+];
+
 export default function HomePage() {
   return (
     <>
@@ -149,21 +193,11 @@ export default function HomePage() {
           <h2 className="section-title">Nuestros Valores</h2>
           <p className="section-subtitle">Principios fundamentales que guían nuestro trabajo y compromiso</p>
           <div className="values-grid">
-            {[
-              { title: "Educación", desc: "Promovemos la excelencia académica y el desarrollo integral de nuestros estudiantes mediante programas de apoyo." },
-              { title: "Comunidad", desc: "Fortalecemos los lazos entre egresados, estudiantes y la institución para crear una red de apoyo permanente." },
-              { title: "Innovación", desc: "Impulsamos la investigación y el desarrollo tecnológico de vanguardia en beneficio de la comunidad estudiantil." },
-              { title: "Resultados", desc: "Medimos nuestro éxito por el impacto positivo y tangible en la vida profesional y académica de los estudiantes." },
-            ].map((v) => (
-              <div key={v.title} className="value-card">
-                <div className="value-icon">
-                  <svg xmlns="http://www.w3.org/2000/svg" fill="#ffff" viewBox="0 0 16 16">
-                    <path d="M8.211 2.047a0.5 0.5 0 0 0 -0.422 0l-7.5 3.5a0.5 0.5 0 0 0 0.025 0.917l7.5 3a0.5 0.5 0 0 0 0.372 0L14 7.14V13a1 1 0 0 0 -1 1v2h3v-2a1 1 0 0 0 -1 -1V6.739l0.686 -0.275a0.5 0.5 0 0 0 0.025 -0.917zM8 8.46 1.758 5.965 8 3.052l6.242 2.913z" strokeWidth="1" />
-                    <path d="M4.176 9.032a0.5 0.5 0 0 0 -0.656 0.327l-0.5 1.7a0.5 0.5 0 0 0 0.294 0.605l4.5 1.8a0.5 0.5 0 0 0 0.372 0l4.5 -1.8a0.5 0.5 0 0 0 0.294 -0.605l-0.5 -1.7a0.5 0.5 0 0 0 -0.656 -0.327L8 10.466zm-0.068 1.873 0.22 -0.748 3.496 1.311a0.5 0.5 0 0 0 0.352 0l3.496 -1.311 0.22 0.748L8 12.46z" strokeWidth="1" />
-                  </svg>
-                </div>
-                <h3>{v.title}</h3>
-                <p>{v.desc}</p>
+            {VALUES.map((value) => (
+              <div key={value.title} className="value-card">
+                <div className="value-icon">{value.icon}</div>
+                <h3>{value.title}</h3>
+                <p>{value.desc}</p>
               </div>
             ))}
           </div>
