@@ -1,7 +1,6 @@
 ---
 deployment:
   tasks:
-    - /bin/mkdir -p /home/vaqttcihl79p/public_html/assets
-    - cd /home/vaqttcihl79p/public_html/vite-project && /usr/bin/npm install
-    - cd /home/vaqttcihl79p/public_html/vite-project && /usr/bin/npm run build
-    - /bin/cp -Rf /home/vaqttcihl79p/public_html/vite-project/dist/* /home/vaqttcihl79p/public_html/
+    # dist/ se compila en local (npm run build) y se sube al repo; aquí solo se copia
+    - export DEPLOYPATH=/home/vaqttcihl79p/public_html/
+    - /bin/cp -Rf vite-project/dist/. $DEPLOYPATH
