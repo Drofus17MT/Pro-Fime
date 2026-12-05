@@ -9,7 +9,7 @@ export default function ContactoPage() {
       />
       <hr className="separator" />
 
-      <section className="part">
+      <section className="part contact-details">
         <div className="contact-cards">
           <div className="value-card">
             <div className="value-icon">

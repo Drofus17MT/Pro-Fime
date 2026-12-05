@@ -42,7 +42,7 @@ export default function Footer() {
         </div>
       </div>
       <div className="footer-bottom">
-        <p>&copy; 2025 Fundación PROFIME. Todos los derechos reservados.</p>
+        <p>&copy; {new Date().getFullYear()} Fundación PROFIME. Todos los derechos reservados.</p>
       </div>
     </footer>
   );

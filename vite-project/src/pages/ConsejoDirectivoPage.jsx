@@ -52,15 +52,7 @@ export default function ConsejoDirectivoPage() {
         ))}
       </div>
 
-      <hr
-        style={{
-          border: 0,
-          height: 80,
-          background: "linear-gradient(90deg, transparent, #e8eaec 20%, #e8eaec 80%, transparent)",
-          margin: "0 auto",
-          maxWidth: "90%",
-        }}
-      />
+      <hr className="separator" />
     </>
   );
 }

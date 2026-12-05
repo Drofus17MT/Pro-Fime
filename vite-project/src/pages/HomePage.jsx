@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import HeroSlider from "../components/HeroSlider";
 
 const SLIDES = [
   {
@@ -35,57 +36,85 @@ const COUNTRIES = [
 
 const ALLIES = ["Katcon", "Meritor", "Metalsa", "Nemak", "Ternium", "Viakable", "Vitro"];
 
+const VALUES = [
+  {
+    title: "Educación",
+    desc: "Promovemos la excelencia académica y el desarrollo integral de nuestros estudiantes mediante programas de apoyo.",
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+        <path d="M3 5.5c3.6-.6 6.5-.1 9 1.5 2.5-1.6 5.4-2.1 9-1.5v13c-3.6-.6-6.5-.1-9 1.5-2.5-1.6-5.4-2.1-9-1.5z" />
+        <path d="M12 7v13" />
+      </svg>
+    ),
+  },
+  {
+    title: "Comunidad",
+    desc: "Fortalecemos los lazos entre egresados, estudiantes y la institución para crear una red de apoyo permanente.",
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+        <circle cx="9" cy="8" r="3.5" />
+        <path d="M2.5 20v-1.5A5.5 5.5 0 0 1 8 13h2a5.5 5.5 0 0 1 5.5 5.5V20" />
+        <path d="M16 4.8a3.5 3.5 0 0 1 0 6.4M18 13.4a5.5 5.5 0 0 1 3.5 5.1V20" />
+      </svg>
+    ),
+  },
+  {
+    title: "Innovación",
+    desc: "Impulsamos la investigación y el desarrollo tecnológico de vanguardia en beneficio de la comunidad estudiantil.",
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+        <path d="M9 18h6M10 22h4" />
+        <path d="M8.2 14.8a7 7 0 1 1 7.6 0c-.8.6-1.3 1.4-1.5 2.2H9.7c-.2-.8-.7-1.6-1.5-2.2Z" />
+      </svg>
+    ),
+  },
+  {
+    title: "Resultados",
+    desc: "Medimos nuestro éxito por el impacto positivo y tangible en la vida profesional y académica de los estudiantes.",
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+        <path d="M4 20v-7M10 20V9M16 20v-4M22 20H2" />
+        <path d="m14 8 3 3 5-7" />
+      </svg>
+    ),
+  },
+];
+
 export default function HomePage() {
   return (
     <>
-      <section style={{ padding: "100px 1rem" }}>
-        <div className="contenedor-imagengrande">
-          <img
-            src="/images/slide/bannerdiplomado.png"
-            alt="XIX Diplomado de Eficiencia Energética"
-            style={{ width: "90%", height: 600, backgroundColor: "white", borderRadius: "1.5rem" }}
-            loading="lazy"
-            decoding="async"
-          />
+      <section className="diploma-promo" aria-labelledby="diploma-promo-title">
+        <div className="diploma-promo-shell">
+          <div className="diploma-promo-media">
+            <img
+              src="/images/slide/bannerdiplomado.png"
+              alt="Cartel del XIX Diplomado en Eficiencia Energética"
+              loading="eager"
+              fetchPriority="high"
+              decoding="async"
+            />
+          </div>
+          <div className="diploma-promo-copy">
+            <p className="section-eyebrow">Formación continua</p>
+            <h1 id="diploma-promo-title">XIX Diplomado en Eficiencia Energética</h1>
+            <p>Consulta el programa, fechas y detalles de participación en el documento oficial.</p>
+            <a
+              href="/Boletinespdf/XIX_DIPLOMADO_EN_EFICIENCIA_ENERGETICA.pdf"
+              download
+              className="cta-button"
+            >
+              Descargar información
+            </a>
+          </div>
         </div>
       </section>
 
-      <section>
-        <div style={{ paddingTop: 0, textAlign: "center" }}>
-          <a
-            href="/Boletinespdf/XIX_DIPLOMADO_EN_EFICIENCIA_ENERGETICA.pdf"
-            download
-            className="cta-button"
-            style={{ fontSize: "2rem" }}
-          >
-            ¡Descarga la información haciendo clic aquí!
-          </a>
-        </div>
-      </section>
-
-      <section className="hero" id="inicio">
-        <div className="hero-slider">
-          {SLIDES.map((slide, i) => (
-            <div key={i} className={`hero-slide${i === 0 ? " active" : ""}`}>
-              <div className="hero-image" style={{ backgroundImage: `url('${slide.bg}')` }}>
-                <div className="hero-overlay" />
-              </div>
-              <div className="hero-content">
-                <h1 className="hero-title">{slide.title}</h1>
-                <p className="hero-subtitle">{slide.subtitle}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-        <div className="slider-dots">
-          {SLIDES.map((_, i) => (
-            <span key={i} className={`dot${i === 0 ? " active" : ""}`} data-slide={i} />
-          ))}
-        </div>
+      <div className="hero-block">
+        <HeroSlider slides={SLIDES} />
         <div className="hero-cta-container">
-          <Link to="/contacto" className="cta-button">¡Contáctanos!</Link>
+          <Link to="/contacto" className="cta-button">Contactar a PROFIME</Link>
         </div>
-      </section>
+      </div>
       <hr className="separator" />
 
       <section className="part">
@@ -164,21 +193,11 @@ export default function HomePage() {
           <h2 className="section-title">Nuestros Valores</h2>
           <p className="section-subtitle">Principios fundamentales que guían nuestro trabajo y compromiso</p>
           <div className="values-grid">
-            {[
-              { title: "Educación", desc: "Promovemos la excelencia académica y el desarrollo integral de nuestros estudiantes mediante programas de apoyo." },
-              { title: "Comunidad", desc: "Fortalecemos los lazos entre egresados, estudiantes y la institución para crear una red de apoyo permanente." },
-              { title: "Innovación", desc: "Impulsamos la investigación y el desarrollo tecnológico de vanguardia en beneficio de la comunidad estudiantil." },
-              { title: "Resultados", desc: "Medimos nuestro éxito por el impacto positivo y tangible en la vida profesional y académica de los estudiantes." },
-            ].map((v) => (
-              <div key={v.title} className="value-card">
-                <div className="value-icon">
-                  <svg xmlns="http://www.w3.org/2000/svg" fill="#ffff" viewBox="0 0 16 16">
-                    <path d="M8.211 2.047a0.5 0.5 0 0 0 -0.422 0l-7.5 3.5a0.5 0.5 0 0 0 0.025 0.917l7.5 3a0.5 0.5 0 0 0 0.372 0L14 7.14V13a1 1 0 0 0 -1 1v2h3v-2a1 1 0 0 0 -1 -1V6.739l0.686 -0.275a0.5 0.5 0 0 0 0.025 -0.917zM8 8.46 1.758 5.965 8 3.052l6.242 2.913z" strokeWidth="1" />
-                    <path d="M4.176 9.032a0.5 0.5 0 0 0 -0.656 0.327l-0.5 1.7a0.5 0.5 0 0 0 0.294 0.605l4.5 1.8a0.5 0.5 0 0 0 0.372 0l4.5 -1.8a0.5 0.5 0 0 0 0.294 -0.605l-0.5 -1.7a0.5 0.5 0 0 0 -0.656 -0.327L8 10.466zm-0.068 1.873 0.22 -0.748 3.496 1.311a0.5 0.5 0 0 0 0.352 0l3.496 -1.311 0.22 0.748L8 12.46z" strokeWidth="1" />
-                  </svg>
-                </div>
-                <h3>{v.title}</h3>
-                <p>{v.desc}</p>
+            {VALUES.map((value) => (
+              <div key={value.title} className="value-card">
+                <div className="value-icon">{value.icon}</div>
+                <h3>{value.title}</h3>
+                <p>{value.desc}</p>
               </div>
             ))}
           </div>
@@ -197,7 +216,7 @@ export default function HomePage() {
           <div className="countries-grid">
             {COUNTRIES.map((c) => (
               <div key={c.name} className="country-card">
-                <img src={c.flag} className="country-flag" alt={c.emoji} loading="lazy" decoding="async" />
+                <img src={c.flag} className="country-flag" alt={`Bandera de ${c.name}`} loading="lazy" decoding="async" />
                 <h4 className="country-name">{c.name}</h4>
               </div>
             ))}
@@ -214,7 +233,7 @@ export default function HomePage() {
           </p>
           <div className="allies-logos">
             {[0, 1].map((slideIdx) => (
-              <div key={slideIdx} className="allies-logos-slide">
+              <div key={slideIdx} className="allies-logos-slide" aria-hidden={slideIdx === 1}>
                 {ALLIES.map((name) => (
                   <img
                     key={`${slideIdx}-${name}`}

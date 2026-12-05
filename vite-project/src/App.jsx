@@ -15,16 +15,18 @@ import HistorialDonacionesPage from "./pages/HistorialDonacionesPage";
 import HistorialPresidentesPage from "./pages/HistorialPresidentesPage";
 import LogrosPage from "./pages/LogrosPage";
 import AlumnosBeneficiadosPage from "./pages/AlumnosBeneficiadosPage";
-import JuntasPage from "./pages/JuntasPage";
+import NotFoundPage from "./pages/NotFoundPage";
 import DarkModeToggle from "./components/DarkModeToggle";
 import "./App.css";
+import "./design-refresh.css";
 
 function Layout({ children }) {
   return (
     <>
+      <a className="skip-link" href="#main-content">Saltar al contenido</a>
       <TopBar />
       <Header />
-      <main>{children}</main>
+      <main id="main-content" tabIndex="-1">{children}</main>
       <Footer />
       <DarkModeToggle />
     </>
@@ -49,7 +51,7 @@ export default function App() {
           <Route path="/historial-de-presidentes" element={<HistorialPresidentesPage />} />
           <Route path="/logros" element={<LogrosPage />} />
           <Route path="/alumnos-beneficiados" element={<AlumnosBeneficiadosPage />} />
-          <Route path="/juntas" element={<JuntasPage />} />
+          <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </Layout>
     </BrowserRouter>

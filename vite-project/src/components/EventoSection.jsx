@@ -52,35 +52,16 @@ export default function EventoSection({ title, description, credit, images, imag
       </section>
 
       {imageLayout === "scroll" ? (
-        <section style={{
-          maxWidth: 1800,
-          width: "100%",
-          margin: "10px auto 0",
-          padding: "0 1rem",
-          boxSizing: "border-box",
-          display: "flex",
-          justifyContent: "center",
-          alignItems: "center",
-        }}>
-          <div className="allies-logos" style={{
-            display: "flex",
-            justifyContent: "center",
-            alignItems: "center",
-            margin: "0 auto",
-            width: "fit-content",
-            maxWidth: "100%",
-            marginBottom: "2rem",
-          }}>
-            <div className="eventos-img-slide">
-              {images.map((img, i) => (
-                <img key={i} src={img.src} alt={img.alt} loading="lazy" decoding="async" />
-              ))}
-            </div>
-            <div className="eventos-img-slide">
-              {images.map((img, i) => (
-                <img key={`dup-${i}`} src={img.src} alt={img.alt} loading="lazy" decoding="async" />
-              ))}
-            </div>
+        <section className="eventos-carousel" aria-label={`Galería de ${title}`}>
+          <div className="eventos-img-slide">
+            {images.map((img, i) => (
+              <img key={i} src={img.src} alt={img.alt} loading="lazy" decoding="async" />
+            ))}
+          </div>
+          <div className="eventos-img-slide" aria-hidden="true">
+            {images.map((img, i) => (
+              <img key={`dup-${i}`} src={img.src} alt={img.alt} loading="lazy" decoding="async" />
+            ))}
           </div>
         </section>
       ) : (

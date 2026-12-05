@@ -1,5 +1,8 @@
 {
   "boletines": [
+    { "month": "Noviembre 2026", "file": "Boletin-PROFIME-Noviembre-2026.pdf" },
+    { "month": "Octubre 2026", "file": "Boletin-PROFIME-Octubre-2026.pdf" },
+    { "month": "Agosto 2026", "file": "Boletin-PROFIME-Agosto-2026.pdf" },
     { "month": "Julio 2026", "file": "Boletin-PROFIME-Julio-2026.pdf" },
     { "month": "Junio 2026", "file": "Boletin-PROFIME-Junio-2026.pdf" },
     { "month": "Mayo 2026", "file": "Boletin-PROFIME-Mayo-2026.pdf" },

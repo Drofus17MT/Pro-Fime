@@ -14,7 +14,10 @@ const MoonIcon = () => (
 
 export default function DarkModeToggle() {
   const [dark, setDark] = useState(() => {
-    return localStorage.getItem("dark-mode") === "true";
+    const saved = localStorage.getItem("dark-mode");
+    return saved === null
+      ? window.matchMedia("(prefers-color-scheme: dark)").matches
+      : saved === "true";
   });
 
   useEffect(() => {
@@ -24,9 +27,12 @@ export default function DarkModeToggle() {
 
   return (
     <button
+      type="button"
       className="dark-mode-toggle"
       onClick={() => setDark((v) => !v)}
-      aria-label="Cambiar modo oscuro/claro"
+      aria-label={dark ? "Activar modo claro" : "Activar modo oscuro"}
+      aria-pressed={dark}
+      title={dark ? "Activar modo claro" : "Activar modo oscuro"}
     >
       {dark ? <SunIcon /> : <MoonIcon />}
     </button>

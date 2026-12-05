@@ -3,10 +3,15 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
+  "engines": {
+    "node": ">=20.19.0"
+  },
   "scripts": {
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint .",
+    "check": "node scripts/check-assets.mjs",
+    "test": "node scripts/check-ui.mjs",
     "preview": "vite preview"
   },
   "dependencies": {
